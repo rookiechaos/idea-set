@@ -1,0 +1,19 @@
+services:
+  default:
+    image: ${BENCH_IMAGE:-ml-sys-bench-base:cuda12.4-py311}
+    x-local: true
+    init: true
+    command: tail -f /dev/null
+    network_mode: none
+    shm_size: "8gb"
+    working_dir: /workspace
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

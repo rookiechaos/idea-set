@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-sys-agent-benchmark"
+version = "0.1.0"
+description = "Exploratory ML Systems Engineering & Research Agent Benchmark on Inspect AI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "inspect-ai>=0.3.60",
+    "torch>=2.5.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.9.0",
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["solvers*", "scorers*", "tasks*", "scripts*"]
